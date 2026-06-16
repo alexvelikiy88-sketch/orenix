@@ -1,0 +1,101 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --term-bg: #040815;
+  --card-bg: #091024;
+  --card-hover: #0d1733;
+  --border-dim: #132247;
+  --border-bright: #22376b;
+  --accent-cyan: #00e5ff;
+  --accent-purple: #8b5cf6;
+  --accent-blue: #38bdf8;
+  --accent-pink: #f472b6;
+  --signal-red: #ef4444;
+  --signal-green: #10b981;
+  --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-theme='light'] {
+  --term-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --card-hover: #f1f5f9;
+  --border-dim: #e2e8f0;
+  --border-bright: #cbd5e1;
+  --accent-cyan: #06b6d4;
+  --accent-purple: #6366f1;
+  --accent-blue: #3b82f6;
+  --accent-pink: #ec4899;
+  --signal-red: #df2c56;
+  --signal-green: #10b981;
+}
+
+* {
+  @apply transition-colors duration-150;
+}
+
+body {
+  background-color: var(--term-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+}
+
+html[data-theme='light'] body {
+  color: #1e293b;
+}
+
+/* Glow Effects */
+.glow-cyan {
+  text-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-cyan);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px var(--signal-red), 0 0 20px var(--signal-red);
+}
+
+.glow-green {
+  text-shadow: 0 0 10px var(--signal-green), 0 0 20px var(--signal-green);
+}
+
+.glow-purple {
+  text-shadow: 0 0 10px var(--accent-purple), 0 0 20px var(--accent-purple);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--card-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-dot {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Card Hover Effect */
+.card-hover {
+  @apply transition-all duration-200 hover:border-term-border-bright hover:bg-term-card-hover;
+}
